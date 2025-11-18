@@ -1,0 +1,29 @@
+<%- layout('layouts/boilerPlate') %>
+    <h1>Welcome to Yelp Camp !!</h1>
+    <h2>Campgrounds</h2>
+    <ul class="AllCamp">
+        <% for (let campground of campgrounds) { %>
+
+            <div class="card">
+                <div class="image"></div>
+                 <div class="content">
+                   <a href="#">
+                     <span class="title">
+                       <%= campground.title %>
+                     </span>
+                   </a>
+               
+                   <p class="desc">
+                     <%= campground.description %> 
+                   </p>
+               
+                   <a class="action" href="/yelpCamp/<%= campground._id %>">
+                     Find out more
+                     <span aria-hidden="true">
+                       →
+                     </span>
+                   </a>
+                 </div>
+               </div>
+        <% } %>
+    </ul>
